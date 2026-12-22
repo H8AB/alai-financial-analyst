@@ -1,0 +1,11 @@
+# Local artifacts
+.DS_Store
+__MACOSX/
+.env
+.env.*
+*.log
+*.zip
+node_modules/
+work/
+*.key
+*.pem
