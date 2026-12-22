@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>阿来金融分析师 · 证据实验</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:#163b35;font:16px/1.7 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:30px 22px}
+header,section,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:20px}
+h1{font: bold 25px "Songti SC",serif;margin:0}span,small,footer{font-size:14px;color:#526964}h2{font-size:23px;line-height:1.55;margin:10px 0 16px;color:#084f42}
+button,input,select{font:inherit;color:inherit;max-width:100%;padding:7px 11px;border-radius:9px;border:1px solid #a8bdb5;background:white}select{font-weight:550;width:100%;margin:4px 0 14px;padding:12px}button,summary,select{cursor:pointer}button{font-size:14px}
+button[aria-pressed=true]{color:white;background:#0a624c;border-color:#0a624c}
+article{background:#fff;padding:25px;border:1px solid #cdded6;border-radius:17px;margin:18px 0}
+article>p{margin:10px 0}.risk{background:#fff5df;color:#6e4415;border-radius:10px;padding:12px}.source{border-top:1px solid #dae3db;margin-top:20px;padding-top:10px}
+summary{font-weight:600}a,summary{color:#065947}a{text-underline-offset:4px}.line{font-size:14px;padding-top:8px}li+li{margin-top:10px}input{min-width:0}b{padding-right:8px}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d69e37}
+@media(max-width:560px){main{padding:16px}article{padding:16px}h2{font-size:20px}button{padding:6px 8px}select{font-size:15px}}
+</style></head><body><main>
+<header><h1>阿来金融分析师</h1><span>证据实验　/　公开披露复算</span></header>
+<label for="topic">选个问题，试试删去一条证据</label>
+<select id="topic"></select>
+<section><button id="full">原始材料</button><button id="partial">缺件演练</button><button id="before">退到披露前一天</button></section>
+<div class="line"><label for="day">证据截止日</label><input id="day" type="date"><span id="mode"></span></div>
+<article aria-live="polite" id="output"></article>
+<footer>仅限这七道题的存档材料，选择更晚日期不会补进新数据。按日核对，含截止当日，不区分盘中时点。原文样本覆盖不足，不能完整复现。无实时行情，不交易，不承诺收益。<p>想用自己的数字？打开同目录的“打开即用.html”，选择“用自己的数据算”。</p></footer>
+<noscript>请改读实证复核文档。</noscript>
+</main><script id="facts" type="application/json">{"tasks": [{"id": "mix24", "question": "小米 2024 年三季度境外业务缩了吗？", "asof": "2025-03-13", "sources": ["mi24"], "omit": "mi24.last", "missing": "缺上年集团收入", "method": "M1"}, {"id": "mix26", "question": "小米 2026 年三季度境外占比上升，增长很快吗？", "asof": "2026-11-24", "sources": ["mi26"], "omit": "mi26.prior", "missing": "缺上年境外收入", "method": "M1"}, {"id": "auto", "question": "小米 2026 年三季度汽车毛利为正，就赚钱了吗？", "asof": "2026-11-24", "sources": ["car"], "omit": "car.result", "missing": "缺分部经营结果", "method": "M2"}, {"id": "east", "question": "与辉同行贡献了东方甄选同期利润的 56% 吗？", "asof": "2024-07-27", "sources": ["eo", "deal"], "omit": "eo", "missing": "缺集团报表", "method": "E1"}, {"id": "debt", "question": "恒大 2023 年中期一年内要还 2.29 万亿元现金吗？", "asof": "2023-10-11", "sources": ["ever", "note"], "omit": "note", "missing": "缺中报附注与审阅报告", "method": "X1"}, {"id": "profit", "question": "腾讯 2022 上半年净利润是 672 亿元还是 420 亿元？", "asof": "2022-11-26", "sources": ["tc8", "tc"], "omit": "tc.parent", "missing": "缺归母行", "method": "S0"}, {"id": "event", "question": "苏大维格被罚 250 万元，哪个日期可以这样说？", "asof": "2023-12-29", "sources": ["warn", "final"], "omit": "final", "missing": "缺正式决定", "method": "G1"}], "sources": {"mi24": {"date": "2024-11-18", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1118/2024111800749.pdf#page=40", "loc": "小米 2024 三季报第 40 页 · 地区表，三个月列，人民币千元", "data": {"orev": 40158699, "prior": 34680468, "total": 92506541, "last": 70894412}}, "mi26": {"date": "2026-11-24", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf#page=39", "loc": "小米 2026 三季报第 39 页 · 地区表，三个月列，人民币千元", "data": {"orev": 40922672, "prior": 40062375, "total": 107239525, "last": 113120734}}, "car": {"date": "2026-11-24", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf#page=6", "loc": "小米 2026 三季报第 6、13、14 页 · 业务回顾、毛利率与经营开支，人民币亿元", "data": {"rev": 239, "auto": 227, "others": 12, "gm": 19.2, "priorGM": 25.5, "opex": 80, "result": -34}}, "tc8": {"date": "2022-08-17", "url": "https://static.www.tencent.com/uploads/2022/08/17/e17f98e5287533b9aac9d1ce96b53dd6.pdf#page=2", "loc": "腾讯 2022 中期业绩公告第 2 页 · 六个月利润，人民币百万元", "data": {"op": 67284, "net": 42963, "parent": 42032, "adjust": 53684}}, "tc": {"date": "2022-09-01", "url": "https://static.www.tencent.com/uploads/2022/09/01/9865e43220e76fe82356b91d3b2a70e6.PDF", "loc": "腾讯 2022 中报 PDF 第 5、20、25 页 · 半年 IFRS 与非 IFRS 调节表，人民币百万元，按中报版本日", "data": {"op": 67284, "net": 42963, "parent": 42032, "adjust": 53684}}, "eo": {"date": "2024-01-24", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0124/2024012400699_c.pdf#page=1", "loc": "东方甄选截至 2023 年 11 月底半年业绩第 1 页 · 期内溢利，人民币千元", "data": {"fromDate": "2023-06-01", "end": "2023-11-30", "value": 249191}}, "deal": {"date": "2024-07-25", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0725/2024072501073_c.pdf#page=6", "loc": "出售与辉同行公告第 6 页 · 成立至 2024 年 6 月底的未经审核纯利，人民币千元", "data": {"fromDate": "2023-12-22", "end": "2024-06-30", "value": 141414}}, "warn": {"date": "2023-10-13", "url": "https://www.csrc.gov.cn/csrc/c100200/c7443112/content.shtml", "loc": "证监会办案进展 · 事先告知与拟处罚，人民币万元", "data": {"entity": 150, "person": 100}}, "final": {"date": "2023-12-29", "url": "https://www.csrc.gov.cn/jiangsu/c103902/c7454664/content.shtml", "loc": "江苏证监局〔2023〕16 号 · 决定书末两项及落款，人民币万元", "data": {"entity": 150, "person": 100}}, "ever": {"date": "2023-08-27", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0827/2023082700150_c.pdf#page=1", "loc": "恒大 2023 中期业绩 · 综合财务状况表，人民币百万元", "data": {"loan": 581811, "payable": 1056574, "contract": 603979, "tax": 49202, "reported": 2291566, "netCurrent": 713102}}, "note": {"date": "2023-09-26", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2023/0926/2023092601484_c.pdf", "loc": "恒大 2023 中报 · 独立核数师报告及附注 13、15、16，人民币百万元", "data": {"short": 47528, "due": 534283, "allPayable": 1062846, "nonCurrent": 6272, "cash": 4047, "withRestricted": 13381, "conclusion": "未发表结论"}}}}</script>
+<script>'use strict';
+// Operate only on the bundled public extracts. Day-level inclusive cutoff.
+function examine(db,key,cutoff,remove=''){
+ const t=db.tasks.find(v=>v.id===key);
+ const result=(state,answer,why='',limit='',follow='')=>({state,answer,why,limit,follow,cutoff,sources});
+ const sources=[];
+ if(!t)return result('unknown','当前小样本没有这个问题。请给出公司、期间与公开披露。');
+ const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+ if(!valid(cutoff))return result('date','请指定有效截止日，避免使用当时还没有的材料。');
+ const r={};
+ for(const id of t.sources){
+  const item=db.sources[id];
+  if(!item||!valid(item.date)||item.date>cutoff||remove===id)continue;
+  const {loc,date,url,data}=item;
+  if(!data||!loc||!url||!url.startsWith('https://'))continue;
+  r[id]={...data};
+  if(id==='tc8'&&remove==='tc.parent')delete r[id].parent;
+  if(remove.startsWith(id+'.'))delete r[id][remove.slice(id.length+1)];
+  sources.push({date,url,loc});
+ }
+ const ask=msg=>result('missing','现有证据不足以回答这一问。','','仅检查已收录且在截止日前或当日可见的版本。',msg);
+ const num=(d,...fields)=>d&&fields.every(k=>Number.isFinite(d[k]));
+ const round=n=>n.toFixed(2);
+ const conflict=msg=>result('conflict','列报数未能勾稽，暂停相关推断。',msg,'不取平均，也不以较新版本自动覆盖。','请核对合并范围、单位、重述和脚注。');
+ if(!sources.length)return ask('请补一份在该时点已公开、能回答这个问题的原始披露。');
+ if(key.startsWith('mix')){
+  const f=r[t.sources[0]],y=key==='mix24'?'2024':'2026';
+  if(!num(f,'orev')||f.orev<0)return ask('请补本季地区收入表。');
+  const a=f.prior,b=f.orev,x=f.last,z=f.total;
+  if((Number.isFinite(z)&&(z<=0||b>z))||(Number.isFinite(x)&&(x<=0||a>x)))return conflict('地区分项与集团合计不符。');
+  if(!num(f,'prior')||a<=0)return result('partial',y+' 年第三季大陆以外收入约 '+round(b/1e5)+' 亿元。','按人民币千元换算为亿元。','缺有效同期基数，不能判断同比。','补上年同季、同一地区范围收入。');
+  const change=(b/a-1)*100,growth='境外收入同比'+(b===a?'持平':(b>a?'增长 ':'下降 ')+round(Math.abs(change))+'%')+'。';
+  if(!num(f,'last','total'))return result('partial',growth,b+' ÷ '+a+' − 1。','集团分母不齐，无法判断占比变化。','补齐两期合并总收入。');
+  const d=(b/z-a/x)*100,part=(b-a)/x*100,den=(b/z-b/x)*100;
+  return result('ok',y+' 年第三季，'+growth+'占比'+(d===0?'持平':(d>0?'上升 ':'下降 ')+round(Math.abs(d))+' 个百分点')+'。',
+    '境外收入从 '+round(a/1e5)+' 亿到 '+round(b/1e5)+' 亿元，集团收入同比变动 '+round((z/x-1)*100)+'%。境外占比从 '+round(a/x*100)+'% 到 '+round(b/z*100)+'%。固定上年分母时，分项变化贡献 '+round(part)+' 个百分点，再换成本年分母影响 '+round(den)+' 个百分点。',
+    '按大陆以外合计。先换分子、再换分母是算术分解，顺序会改变分摊。未识别汇率、分国利润和管理层动机。','判断经营改善，还要同币种地区毛利、单价、销量与渠道库存。');
+ }
+ if(key==='auto'){
+  const f=r.car;
+  if(!num(f,'auto','others','rev','gm','opex'))return ask('请补汽车及其他收入构成、毛利率与分部经营开支。');
+  if(f.auto+f.others!==f.rev)return conflict('两项收入与分部合计不同。');
+  const gross=f.rev*f.gm/100,implied=gross-f.opex,explicit=num(f,'result');
+  if(explicit&&Math.abs(implied-f.result)>1)return conflict('由约数复算的经营结果与公告差异超过本例设置的 1 亿元复核界限。');
+  return result(explicit?'ok':'partial',explicit?'2026 年第三季，新能源车及 AI 等创新业务分部经营结果为 '+f.result+' 亿元。整车单独盈亏未知。':'只能复算分部经营结果约 '+round(implied)+' 亿元，披露值待核。',
+   '分部收入 '+f.rev+' 亿中，汽车 '+f.auto+' 亿，其他 '+f.others+' 亿。按毛利率 '+f.gm+'% 得毛利约 '+round(gross)+' 亿，再扣 '+f.opex+' 亿经营开支。'+(num(f,'priorGM')?'上年同期分部毛利率为 '+f.priorGM+'%。':''),
+   '金额已取整，分部包含 AI。本季分部名称有变化，不能与 2024 全年经调整净亏损直接相减或当成单车净利。','请补汽车单独的成本、研发和费用分摊。');
+ }
+ if(key==='east'){
+  const a=r.deal,b=r.eo;
+  if(!num(a,'value')||!num(b,'value'))return ask('缺少交易标的或集团报表，请补同期间的合并利润及抵销口径。');
+  if(![a.fromDate,a.end,b.fromDate,b.end].every(valid))return ask('两笔利润各自覆盖哪几个月？');
+  if(a.fromDate>b.end)return result('incomparable','不能认定 56% 是同期贡献。集团报表期末早于标的成立。','标的 '+a.fromDate+' 至 '+a.end+' 未审纯利 '+a.value+' 千元，集团 '+b.fromDate+' 至 '+b.end+' 期内溢利 '+b.value+' 千元。','两笔金额没有重叠期间。缺同范围分母与内部抵销，无法估计脱表损失。','请补标的纳入合并期间的集团损益和抵销资料。');
+  return ask('日期或合并范围有变化，请重新核对合并抵销和纳入期间。');
+ }
+ if(key==='debt'){
+  const f=r.ever,n=r.note;
+  if(!num(f,'loan','payable','contract','tax','reported'))return ask('需要中期财务状况表四个分项及小计。');
+  const total=f.loan+f.payable+f.contract+f.tax;
+  if(total!==f.reported)return conflict('流动负债四项之和与小计不符。');
+  const detail=num(n,'short','due','allPayable','nonCurrent','cash','withRestricted')&&n.conclusion;
+  if(detail&&(n.short+n.due!==f.loan||n.allPayable-n.nonCurrent!==f.payable))return conflict('附注与借款或应付款合计不符。');
+  return result(detail?'ok':'partial','2023 年 6 月底流动负债 '+round(total/100)+' 亿元。不能由此推出一年内付现额。',
+   '人民币百万元，借款 '+f.loan+' ＋ 贸易及其他应付 '+f.payable+' ＋ 合约负债 '+f.contract+' ＋ 即期所得税 '+f.tax+'。'+(detail?'含受限现金 '+n.withRestricted+'，现金及等价物 '+n.cash+'。':''),
+   (detail?'独立核数师对中期资料'+n.conclusion+'，持续经营存在重大不确定性。':'缺中报附注与审阅报告，不能确认可动用资金。')+'流动分类要看营业周期、到期及延期权。合约可能交付履行，也有建造或退款成本。','要估算现金压力，请补逐期到期、违约、展期和交付预算。');
+ }
+ if(key==='profit'){
+  const f=r.tc||r.tc8;
+  if(r.tc&&r.tc8){
+    const names={op:'经营盈利',net:'期内盈利',parent:'归母盈利',adjust:'非 IFRS 归母'};
+    const diff=Object.keys(names).filter(k=>num(r.tc,k)&&num(r.tc8,k)&&r.tc[k]!==r.tc8[k]);
+    if(diff.length)return conflict(diff.map(k=>names[k]+'在业绩公告为 '+r.tc8[k]+'，中报为 '+r.tc[k]+' 百万元。').join(''));
+  }
+  if(!num(f,'op','net'))return ask('请补半年综合收益表和货币单位。');
+  const have=num(f,'parent');
+  return result(have?'ok':'partial','2022 上半年，经营盈利 '+round(f.op/100)+' 亿元，期内盈利 '+round(f.net/100)+' 亿元。'+(have?'归母盈利 '+round(f.parent/100)+' 亿元。':'缺归母行，不能确认股东所得。'),
+   (r.tc&&r.tc8?'已比对公告与中报的共有行。':r.tc8?'先用已发布的中期业绩公告。':'依据中报。')+'原表为人民币百万元，除以 100 换成亿元。'+(num(f,'adjust')?'非 IFRS 归母为 '+round(f.adjust/100)+' 亿元，单列。':''),
+   '相近金额不能证明作者原意。经营、期内、归母和调整口径不得混用。',have?'跨期要沿用同一利润定义。':'请补期内盈利归属明细。');
+ }
+ if(key==='event'){
+  const full=num(r.final,'entity','person'),f=full?r.final:r.warn;
+  if(!num(f,'entity','person'))return ask('请补监管机关公开的告知或决定书。');
+  return result(full?'ok':'partial',full?'2023-12-29 的决定书载明正式处罚。':'当前证据只有事先告知，不能说已经正式处罚。',
+   (full?'决定':'2023-10-13 通报拟')+'对公司罚 '+f.entity+' 万元、责任人罚 '+f.person+' 万元，合计 '+(f.entity+f.person)+' 万元。','总额不能全记到公司。决定与实际缴款另分，单案不能推导市场走势。',full?'若问缴款，另需执行或支付凭证。':'需补截至问题日期已公开的正式决定。');
+ }
+ return ask('未覆盖的题型。');
+}
+if(typeof module!=='undefined'&&module.exports){
+ module.exports=examine;
+ if(require.main===module){
+  const db=require('../references/facts.json');
+  const [id,asof,mode]=process.argv.slice(2),item=db.tasks.find(t=>t.id===id);
+  console.log(JSON.stringify(examine(db,id,asof,mode==='omit'&&item?item.omit:''),null,2));
+ }
+}
+</script><script>
+const db=JSON.parse(document.getElementById('facts').textContent);
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+el('topic').innerHTML=db.tasks.map((t,i)=>'<option value="'+i+'">'+esc(t.question)+'</option>').join('');
+let kind='full';
+function current(){return db.tasks[Number(el('topic').value)]||db.tasks[0]}
+function paint(){
+ const t=current(),d=el('day').value,loss=kind==='partial';
+ const r=examine(db,t.id,d,loss?t.omit:'');
+ el('mode').textContent=loss?'模拟 · '+t.missing:'';
+ for(let id of ['full','partial','before'])el(id).setAttribute('aria-pressed',String(kind===id));
+ const state={missing:'暂缓判断',conflict:'材料冲突',date:'请补日期',partial:'仅部分成立',incomparable:'不可直接比较',ok:'可核对'};
+ const title='<small>'+state[r.state]+'　·　'+r.sources.length+' 份可用材料</small><h2>'+esc(r.answer)+'</h2>';
+ const line=(a,b,c='')=>b?'<p class="'+c+'"><b>'+a+'</b>'+esc(b)+'</p>':'';
+ const sources=r.sources.map(s=>'<li>'+s.date+' <a href="'+esc(s.url)+'" target="_blank" rel="noreferrer noopener">'+esc(s.loc)+'</a></li>').join('');
+ el('output').innerHTML=title+line('推理',r.why)+line('限制',r.limit,'risk')+line('下一步',r.follow)+(sources?'<details class="source"><summary>查原件与页码</summary><ul>'+sources+'</ul></details>':'');
+}
+function choose(m){
+ kind=m;const t=current();
+ const last=t.sources.map(k=>db.sources[k].date).sort().at(-1);
+ el('day').value=m==='before'?new Date(Date.parse(last)-86400000).toISOString().slice(0,10):t.asof;
+ paint();
+}
+for(let id of ['full','partial','before'])el(id).onclick=()=>choose(id);
+el('day').oninput=()=>{if(kind!=='partial')kind='custom';paint()};
+el('topic').onchange=()=>choose('full');
+choose('full');
+</script></body></html>

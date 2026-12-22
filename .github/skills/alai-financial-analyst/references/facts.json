@@ -1,0 +1,210 @@
+{
+  "tasks": [
+    {
+      "id": "mix24",
+      "question": "小米 2024 年三季度境外业务缩了吗？",
+      "asof": "2025-03-13",
+      "sources": [
+        "mi24"
+      ],
+      "omit": "mi24.last",
+      "missing": "缺上年集团收入",
+      "method": "M1"
+    },
+    {
+      "id": "mix26",
+      "question": "小米 2026 年三季度境外占比上升，增长很快吗？",
+      "asof": "2026-11-24",
+      "sources": [
+        "mi26"
+      ],
+      "omit": "mi26.prior",
+      "missing": "缺上年境外收入",
+      "method": "M1"
+    },
+    {
+      "id": "auto",
+      "question": "小米 2026 年三季度汽车毛利为正，就赚钱了吗？",
+      "asof": "2026-11-24",
+      "sources": [
+        "car"
+      ],
+      "omit": "car.result",
+      "missing": "缺分部经营结果",
+      "method": "M2"
+    },
+    {
+      "id": "east",
+      "question": "与辉同行贡献了东方甄选同期利润的 56% 吗？",
+      "asof": "2024-07-27",
+      "sources": [
+        "eo",
+        "deal"
+      ],
+      "omit": "eo",
+      "missing": "缺集团报表",
+      "method": "E1"
+    },
+    {
+      "id": "debt",
+      "question": "恒大 2023 年中期一年内要还 2.29 万亿元现金吗？",
+      "asof": "2023-10-11",
+      "sources": [
+        "ever",
+        "note"
+      ],
+      "omit": "note",
+      "missing": "缺中报附注与审阅报告",
+      "method": "X1"
+    },
+    {
+      "id": "profit",
+      "question": "腾讯 2022 上半年净利润是 672 亿元还是 420 亿元？",
+      "asof": "2022-11-26",
+      "sources": [
+        "tc8",
+        "tc"
+      ],
+      "omit": "tc.parent",
+      "missing": "缺归母行",
+      "method": "S0"
+    },
+    {
+      "id": "event",
+      "question": "苏大维格被罚 250 万元，哪个日期可以这样说？",
+      "asof": "2023-12-29",
+      "sources": [
+        "warn",
+        "final"
+      ],
+      "omit": "final",
+      "missing": "缺正式决定",
+      "method": "G1"
+    }
+  ],
+  "sources": {
+    "mi24": {
+      "date": "2024-11-18",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1118/2024111800749.pdf#page=40",
+      "loc": "小米 2024 三季报第 40 页 · 地区表，三个月列，人民币千元",
+      "data": {
+        "orev": 40158699,
+        "prior": 34680468,
+        "total": 92506541,
+        "last": 70894412
+      }
+    },
+    "mi26": {
+      "date": "2026-11-24",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf#page=39",
+      "loc": "小米 2026 三季报第 39 页 · 地区表，三个月列，人民币千元",
+      "data": {
+        "orev": 40922672,
+        "prior": 40062375,
+        "total": 107239525,
+        "last": 113120734
+      }
+    },
+    "car": {
+      "date": "2026-11-24",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400539_c.pdf#page=6",
+      "loc": "小米 2026 三季报第 6、13、14 页 · 业务回顾、毛利率与经营开支，人民币亿元",
+      "data": {
+        "rev": 239,
+        "auto": 227,
+        "others": 12,
+        "gm": 19.2,
+        "priorGM": 25.5,
+        "opex": 80,
+        "result": -34
+      }
+    },
+    "tc8": {
+      "date": "2022-08-17",
+      "url": "https://static.www.tencent.com/uploads/2022/08/17/e17f98e5287533b9aac9d1ce96b53dd6.pdf#page=2",
+      "loc": "腾讯 2022 中期业绩公告第 2 页 · 六个月利润，人民币百万元",
+      "data": {
+        "op": 67284,
+        "net": 42963,
+        "parent": 42032,
+        "adjust": 53684
+      }
+    },
+    "tc": {
+      "date": "2022-09-01",
+      "url": "https://static.www.tencent.com/uploads/2022/09/01/9865e43220e76fe82356b91d3b2a70e6.PDF",
+      "loc": "腾讯 2022 中报 PDF 第 5、20、25 页 · 半年 IFRS 与非 IFRS 调节表，人民币百万元，按中报版本日",
+      "data": {
+        "op": 67284,
+        "net": 42963,
+        "parent": 42032,
+        "adjust": 53684
+      }
+    },
+    "eo": {
+      "date": "2024-01-24",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0124/2024012400699_c.pdf#page=1",
+      "loc": "东方甄选截至 2023 年 11 月底半年业绩第 1 页 · 期内溢利，人民币千元",
+      "data": {
+        "fromDate": "2023-06-01",
+        "end": "2023-11-30",
+        "value": 249191
+      }
+    },
+    "deal": {
+      "date": "2024-07-25",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/0725/2024072501073_c.pdf#page=6",
+      "loc": "出售与辉同行公告第 6 页 · 成立至 2024 年 6 月底的未经审核纯利，人民币千元",
+      "data": {
+        "fromDate": "2023-12-22",
+        "end": "2024-06-30",
+        "value": 141414
+      }
+    },
+    "warn": {
+      "date": "2023-10-13",
+      "url": "https://www.csrc.gov.cn/csrc/c100200/c7443112/content.shtml",
+      "loc": "证监会办案进展 · 事先告知与拟处罚，人民币万元",
+      "data": {
+        "entity": 150,
+        "person": 100
+      }
+    },
+    "final": {
+      "date": "2023-12-29",
+      "url": "https://www.csrc.gov.cn/jiangsu/c103902/c7454664/content.shtml",
+      "loc": "江苏证监局〔2023〕16 号 · 决定书末两项及落款，人民币万元",
+      "data": {
+        "entity": 150,
+        "person": 100
+      }
+    },
+    "ever": {
+      "date": "2023-08-27",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0827/2023082700150_c.pdf#page=1",
+      "loc": "恒大 2023 中期业绩 · 综合财务状况表，人民币百万元",
+      "data": {
+        "loan": 581811,
+        "payable": 1056574,
+        "contract": 603979,
+        "tax": 49202,
+        "reported": 2291566,
+        "netCurrent": 713102
+      }
+    },
+    "note": {
+      "date": "2023-09-26",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2023/0926/2023092601484_c.pdf",
+      "loc": "恒大 2023 中报 · 独立核数师报告及附注 13、15、16，人民币百万元",
+      "data": {
+        "short": 47528,
+        "due": 534283,
+        "allPayable": 1062846,
+        "nonCurrent": 6272,
+        "cash": 4047,
+        "withRestricted": 13381,
+        "conclusion": "未发表结论"
+      }
+    }
+  }
+}
