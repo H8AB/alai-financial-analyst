@@ -12,6 +12,23 @@ const cash={...debt,mode:'cash',start:'2024-01-01',a:12,b:-3};
 const share={...cash,mode:'share',a:30,b:36,priorTotal:100,total:150,comparable:true};
 function run(original,change={}){return analyse({...original,...change},'2026-12-20')}
 const status=(sample,mod,r)=>assert.equal(run(sample,mod).status,r);
+test('双期现金差额与可比性',()=>{
+ const pair={unit:'万元',prevProfit:'10',prevCash:'8',cashComparable:true};
+ const r=run(cash,pair);
+ assert.match(r.answer,/下降 13 万元/);
+ assert.match(r.proof,/−15 万元.*−2 万元.*−11 万元.*2 万元/);
+ status(cash,{...pair,cashComparable:false},'partial');
+ status(cash,{...pair,prevProfit:''},'partial');
+ status(cash,{...pair,alt:'3'},'conflict');
+ assert.match(run(cash,{...pair,prevProfit:0,prevCash:-15}).answer,/不变/);
+});
+test('括号、单位与百分点',()=>{
+ assert.match(run(cash,{b:'（3）',unit:'万元'}).proof,/−15 万元/);
+ assert.match(run(cash,{b:'(1,000)',unit:'元'}).proof,/−1012 元/);
+ status(cash,{b:'(−3)'},'invalid');
+ status(cash,{unit:'千万'},'invalid');
+ assert.match(run(share).answer,/下降.*6 个百分点/);
+});
 test('送审页面与记录、算法相同',()=>{
   assert.deepEqual(JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]),data);
   assert.ok(html.includes(read(skill+'scripts/analysis.cjs')));

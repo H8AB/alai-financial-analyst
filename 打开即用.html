@@ -29,22 +29,36 @@ footer{margin:17px 2px}footer summary{font-size:14px;font-weight:500}
 #calc{padding:18px 24px}#result{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}#result h2{font-size:20px;color:var(--green)}#result p{margin-top:8px}
 [hidden]{display:none!important}#help{margin-top:10px;font-size:15px}.quiet{color:var(--green);font-size:14px;padding:6px 12px}.method{border-left:3px solid var(--gold);padding-left:13px}
 @media(max-width:650px){main{padding:18px 14px 28px}header{padding-bottom:14px;gap:6px}h1{font-size:22px}header small{font-size:12px}.box,#calc{padding:16px}.quick{width:100%;justify-content:start}.quick button{padding:6px 9px}.lead{font-size:17px;margin:10px 0}.grid{gap:9px;grid-template-columns:1fr}#chooser{width:100%;flex-basis:100%}nav{gap:18px}body{line-height:1.65}.bar{gap:8px}.risk{padding:10px}.proof{padding:10px 0}}
+#researchQuery{width:100%;margin:6px 0;font-size:16px}
+#researchResults button{display:block;width:100%;margin-top:6px;text-align:left;white-space:normal}
+#researchResults:empty{display:none}
 </style></head><body><main>
-<header><div class="row"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><g fill="none" stroke="#dc9721" stroke-width="5.8" stroke-dasharray="2.4 5.45"><circle cx="20" cy="20" r="15"/></g><circle cx="20" cy="20" r="10" fill="#105342"/><path d="M14 24l5-6 3 2 5-6" stroke="#ffdc83" stroke-width="2.4" fill="none"/></svg><h1>阿来金融分析师</h1></div><small>本地 0.2.2　·　无实时行情　·　覆盖不足</small></header>
-<nav aria-label="模式"><button id="showCases" aria-pressed="true">读历史案例</button><button id="showCalc" aria-pressed="false">用自己的数据算</button></nav>
+<header><div class="row"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><g fill="none" stroke="#dc9721" stroke-width="5.8" stroke-dasharray="2.4 5.45"><circle cx="20" cy="20" r="15"/></g><circle cx="20" cy="20" r="10" fill="#105342"/><path d="M14 24l5-6 3 2 5-6" stroke="#ffdc83" stroke-width="2.4" fill="none"/></svg><h1>阿来金融分析师</h1></div><small>本地 0.2.5　·　无实时行情　·　覆盖不足</small></header>
+<nav aria-label="模式"><button id="showCases" aria-pressed="true">研究案例</button><button id="showCalc" aria-pressed="false">核对数字</button></nav>
 <noscript>本页需要浏览器运行内嵌脚本。也可以直接阅读《逐篇核读与证据》。</noscript>
 <section id="cases">
+<section class="box" style="margin-bottom:16px">
+<h2>想研究什么？</h2>
+<p>这里可查 31 个历史主题。研究新公司或新披露，请直接向 WorkBuddy 中的阿来金融分析师提问。</p>
+<label for="researchQuery">搜公司、问题或关键词</label>
+<input type="search" id="researchQuery" placeholder="例如，小米境外收入占比下降，业务缩了吗？" autocomplete="off" maxlength="120">
+<p role="status" class="sub" id="researchStatus"></p>
+<div id="researchResults"></div>
+</section>
 <div class="row"><select id="chooser" aria-label="选择历史问题"></select><div class="row quick" id="quick"></div></div>
 <article class="box" id="story" aria-live="polite"></article>
 </section>
 <section id="calc" class="box" hidden>
-<div class="bar"><h2>核一个财务问题</h2><div class="row"><button id="sample" class="quiet">填入虚构示例</button><button id="clear" class="quiet">清空</button></div></div>
-<p id="help">按同一合并范围填列，金额统一为人民币亿元。自动试算，只在本页处理。</p>
+<div class="bar"><h2>核一个财务问题</h2><div class="row"><button id="sample" class="quiet">填入虚构示例</button><button id="clear" class="quiet">清空本题</button></div></div>
+<p id="help">同一合并范围的人民币金额请用同一单位。括号表示负数。切换问题保留本页输入，关闭后清除。</p><label>金额单位（只标注，不换算）<select id="unit"><option>亿元</option><option>万元</option><option>元</option></select></label>
 <div class="grid"><label>想核对什么<select id="mode"><option value="debt">资产负债率怎么算？</option><option value="cash">利润有经营现金支撑吗？</option><option value="share">收入增长、占比却会下降吗？</option></select></label>
 <label id="startBox">本期开始日<input type="date" id="start" autocomplete="off"></label>
 <label><span id="when"></span><input type="date" id="end" autocomplete="off"></label></div>
 <div class="grid"><label><span id="an"></span><input id="a" autocomplete="off" inputmode="decimal"></label>
 <label><span id="bn"></span><input id="b" autocomplete="off" inputmode="decimal"></label></div>
+<section id="cashPair" hidden><p>想知道差额怎么变了？可补充上年同期的两项金额。</p>
+<div class="grid"><label>上年同期合并净利润<input id="prevProfit" autocomplete="off" inputmode="decimal"></label><label>上年同期经营活动现金流量净额<input id="prevCash" autocomplete="off" inputmode="decimal"></label></div>
+<label class="inline"><input type="checkbox" id="cashComparable">两期合并范围、期间长度、币种和单位可比</label></section>
 <div id="totals" hidden><label class="inline"><input type="checkbox" id="comparable">已确认上年同期范围、单位及期间可比</label><div class="grid">
 <label>上年同期集团总收入（选填）<input id="priorTotal" inputmode="decimal" autocomplete="off"></label>
 <label>本期集团总收入（选填）<input id="total" inputmode="decimal" autocomplete="off"></label></div></div>
@@ -68,6 +82,8 @@ const Analysis = (() => {
   const str=v=>String(v??'').trim();
   function amount(v){
     let s=str(v).replace(/^[−]/,'-');
+    s=s.replace(/，/g,',')
+    if(/^(?:\([\d,.]+\)|（[\d,.]+）)$/.test(s))s='-'+s.slice(1,-1)
     if(!/^[+-]?(?:\d{1,12}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,6})?$/.test(s))return null;
     let [i,f='']=s.replace(/[,+-]/g,'').split('.');
     return (BigInt(i)*units+BigInt(f.padEnd(6,'0')))*(s.startsWith('-')?-1n:1n);
@@ -92,11 +108,12 @@ const Analysis = (() => {
     return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
   }
   function analyse(input={},now=today()){
-    const m=input.mode;
+    const m=input.mode,unit=str(input.unit)||'亿元';
     let period='',ref='',source=str(input.source).slice(0,90);
     const finish=(status,answer,proof='',limit='')=>({status,answer,proof,limit,period,ref,source:source?'手填，未外核 · '+source:'未提供出处，仅作手填试算'});
     const ask=msg=>finish('missing',msg);
     const error=msg=>finish('invalid',msg);
+    if(!['元','万元','亿元'].includes(unit))return error('请先将所有金额统一为元、万元或亿元。');
     if(!Object.hasOwn(labels,m))return error('只支持三项财务试算。无法交易或预测收益。');
     const [na,nb,id]=labels[m];ref=id;
     const end=str(input.end),start=str(input.start),stock=m==='debt';
@@ -111,7 +128,7 @@ const Analysis = (() => {
     if(a===null||b===null||(str(input.alt)&&alt===null))return error('请输入金额数字，最多 12 位整数、6 位小数，无需带单位。');
     if(stock&&(a<=0n||b<0n))return error('资产总额须大于零，负债总额不能为负。请复核单位和字段。');
     if(m==='share'&&(a<=0n||b<0n))return error('上年同期收入须为正，本期收入不能为负。此时不计算增速。');
-    if(alt!==null&&alt!==b)return finish('conflict','两份'+nb+'不一致，暂停依赖它的计算。',num(b)+' 与 '+num(alt)+' 亿元。','先核主体、期间、币种、单位、重述与审计版本。不取平均，也不按先后自动取值。');
+    if(alt!==null&&alt!==b)return finish('conflict','两份'+nb+'不一致，暂停依赖它的计算。',num(b)+' 与 '+num(alt)+' '+unit+'。','先核主体、期间、币种、单位、重述与审计版本。不取平均，也不按先后自动取值。');
     if(stock){
       let output='资产负债率约为 '+pct(b,a)+'。';
       if(b>a)output+='账面负债超过资产，需查权益和持续经营披露。';
@@ -122,8 +139,16 @@ const Analysis = (() => {
       let answer=a<=0n?'合并净利润非正，先看现金收支，不算现金对利润的倍数。':
         b<0n?'账面有利润，经营活动却在净流出。':b<a?'经营净流入低于账面利润，先查回款与备货。':
         '经营净流入达到或超过账面利润。先看是否有预收增加或延后付款。';
-      return finish('ok',answer,'经营现金净额 '+num(b)+' 减合并净利润（'+num(a)+'），差额 '+num(b-a)+' 亿元。',
-        '同期间合并口径，差额不等于欠收款，更不能证明造假。还要查应收、存货、应付、折旧及季节因素，结合期后回款判断。');
+      const proof='经营现金净额 '+num(b)+' 减合并净利润（'+num(a)+'），差额 '+num(b-a)+' '+unit+'。';
+      const limit='同期间合并口径，差额不等于欠收款，更不能证明造假。先查应收变动与期后回款，再查存货、应付、非现金调整和季节因素。';
+      if(!str(input.prevCash)&&!str(input.prevProfit))return finish('ok',answer,proof,limit);
+      const ca=amount(input.prevCash),pr=amount(input.prevProfit);
+      if(ca===null||pr===null||input.cashComparable!==true)
+        return finish('partial',answer,proof,'仅核本期。请补齐上年同期的有效金额，并确认两期可比。');
+      const delta=(b-a)-(ca-pr);
+      const movement=delta===0n?'不变':(delta<0n?'下降 ':'上升 ')+num(delta<0n?-delta:delta)+' '+unit;
+      return finish('ok',answer+'现金净额减利润的差额较上年同期'+movement+'。',
+        proof+'上年同期差额 '+num(ca-pr)+' '+unit+'。现金净额变动 '+num(b-ca)+' '+unit+'，利润变动 '+num(a-pr)+' '+unit+'。',limit);
     }
     let answer='收入同比'+(b===a?'持平':(b>a?'增长约 ':'下降约 ')+pct(b>a?b-a:a-b,a))+'。';
     let proof='（'+num(b)+' − '+num(a)+'）÷ '+num(a)+' × 100%。';
@@ -134,6 +159,11 @@ const Analysis = (() => {
       if(p===null||q===null||p<=0n||q<=0n||a>p||b>q)return error('总收入需为正且不小于对应分项。请检查单位和分部抵销。');
       let dx=b*p-a*q;
       answer+='该项收入占比'+(dx===0n?'不变':dx<0n?'下降':'上升')+'。';
+      if(dx!==0n){
+        const magnitude=dx<0n?-dx:dx,den=p*q;
+        const points=(magnitude*10000n+den/2n)/den;
+        answer+=points?'变动约 '+num(points,2)+' 个百分点。':'变动不足 0.01 个百分点。';
+      }
       if(dx<0n && b>a)answer+='集团总收入增长得更快。';
       proof+=' 前期 '+num(a)+' ÷ '+num(p)+' ≈ '+pct(a,p)+'，本期 '+num(b)+' ÷ '+num(q)+' ≈ '+pct(b,q)+'。';
       limit='假设分项与集团抵销后口径一致，占比按未舍入值比较。收入变化不说明地区利润或管理层动机。';
@@ -199,22 +229,34 @@ function tab(calc){
 $('showCases').onclick=()=>tab(false);$('showCalc').onclick=()=>tab(true);
 document.addEventListener('click',e=>{
  const {key,calc}=e.target.dataset||{};
- if(key){tab(false);show(key);$('chooser').focus({preventScroll:true});$('showCases').scrollIntoView({block:'nearest'})}
- if(calc){tab(true);if($('mode').value!==calc){$('mode').value=calc;reset()}$('mode').focus()}
+ if(key){$('researchQuery').value='';$('researchQuery').oninput();tab(false);show(key);$('chooser').focus({preventScroll:true});$('showCases').scrollIntoView({block:'nearest'})}
+ if(calc){tab(true);if($('mode').value!==calc){$('mode').value=calc;switchMode()}$('mode').focus()}
 });
-const keys=['a','b','start','end','priorTotal','total','alt','source'];
+const drafts=new Map();
+let activeMode;
+function switchMode(){
+ if(activeMode)drafts.set(activeMode,{values:keys.map(k=>$(k).value),check:$('comparable').checked,cashCheck:$('cashComparable').checked,unit:$('unit').value,open:$('extra').open});
+ activeMode=$('mode').value;
+ reset();
+ const saved=drafts.get(activeMode);
+ if(!saved)return;
+ keys.forEach((k,i)=>$(k).value=saved.values[i]);
+ $('comparable').checked=saved.check;$('cashComparable').checked=saved.cashCheck;$('unit').value=saved.unit;$('extra').open=saved.open;render();
+}
+const keys=['prevCash','prevProfit','a','b','start','end','priorTotal','total','alt','source'];
 function reset(){
- keys.forEach(k=>$(k).value='');$('comparable').checked=false;$('extra').open=false;
+ $('unit').value='亿元';
+ keys.forEach(k=>$(k).value='');$('comparable').checked=false;$('cashComparable').checked=false;$('cashPair').hidden=$('mode').value!=='cash';$('extra').open=false;
  let m=$('mode').value,[a,b]=Analysis.labels[m];
  $('startBox').hidden=m==='debt';$('totals').hidden=m!=='share';$('when').textContent=m==='debt'?'资产负债表日':'本期结束日';
  $('an').textContent=a;$('bn').textContent=b;$('altname').textContent='另一份'+b+'（选填）';render();
 }
 function render(){
  const v=Object.fromEntries(keys.map(k=>[k,$(k).value]));
- const r=Analysis.analyse({...v,mode:$('mode').value,comparable:$('comparable').checked});
+ const r=Analysis.analyse({...v,cashComparable:$('cashComparable').checked,unit:$('unit').value,mode:$('mode').value,comparable:$('comparable').checked});
  $('extraTitle').textContent=(v.alt||v.source)?'已填补充信息，点此检查或修改':'补充公开出处或核对另一份报数';
  const c=idx[r.ref],status={missing:'待补充',invalid:'需更正',conflict:'有冲突',partial:'仅部分可算',ok:'手填试算'};
- let html='<div class="kicker">'+status[r.status]+(r.period?' · '+esc(r.period):'')+'</div><h2>'+esc(r.answer)+'</h2>';
+ let html='<div class="kicker">'+status[r.status]+' · 人民币'+esc($('unit').value)+(r.period?' · '+esc(r.period):'')+'</div><h2>'+esc(r.answer)+'</h2>';
  if(r.proof)html+='<p>'+esc(r.proof)+'</p>';
  if(r.limit)html+='<p class="risk">'+esc(r.limit)+'</p>';
  if(r.period)html+='<p class="sub">'+esc(r.source)+'</p>';
@@ -225,12 +267,37 @@ $('sample').onclick=()=>{
  reset();const m=$('mode').value;
  const [a,b]=({debt:['100','60'],cash:['12','-3'],share:['30','36']})[m];
  $('a').value=a;$('b').value=b;$('end').value='2024-12-31';if(m!=='debt')$('start').value='2024-01-01';
+ if(m==='cash'){$('unit').value='万元';$('prevProfit').value='10';$('prevCash').value='8';$('cashComparable').checked=true}
  if(m==='share'){$('comparable').checked=true;$('priorTotal').value='100';$('total').value='150'}
  $('source').value='虚构练习数据';render();
 };
 $('clear').onclick=reset;
-$('mode').onchange=reset;
-[...keys,'comparable'].forEach(k=>$(k).oninput=render);
+$('mode').onchange=switchMode;
+[...keys,'comparable','unit','cashComparable'].forEach(k=>$(k).oninput=render);
 $('start').max=$('end').max=Analysis.today();
-show('O1');reset();
+function relatedCases(query){
+ const words=s=>s.toLowerCase().match(/[a-z0-9]+|[一-鿿]+/gu)||[];
+ const pairs=new Set(words(query).flatMap(word=>{
+   if(/^[a-z0-9]/.test(word)||word.length<3)return [word];
+   return Array.from({length:word.length-1},(_,i)=>word.slice(i,i+2));
+ }));
+ const matches=db.cases.map(c=>{
+   const title=[c.topic,c.question].join(' ').toLowerCase();
+   const content=[c.answer,c.proof,c.method,c.limit].join(' ').toLowerCase();
+   const score=[...pairs].reduce((n,x)=>n+(title.includes(x)?4:content.includes(x)?1:0),0);
+   return {c,score};
+ });
+ return matches.filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+$('researchQuery').oninput=()=>{
+ const q=$('researchQuery').value.trim();
+ const found=q?relatedCases(q):[];
+ $('researchStatus').textContent=!q?'':found.length?'相关历史问题，点选查看证据。':'未匹配到本地案例。请换关键词或向分析师提问。';
+ $('researchResults').innerHTML=found.map(x=>jump(x.c.id)).join('');
+ for(const el of [$('story'),$('quick'),$('chooser')])el.hidden=!!q;
+};
+$('researchQuery').onkeydown=e=>{
+ if(!e.isComposing&&e.key==='Enter')$('researchResults').querySelector('button')?.click();
+};
+show('O1');switchMode();
 </script></body></html>
