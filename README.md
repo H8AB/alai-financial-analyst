@@ -8,11 +8,13 @@
 
 助手根据已有权限使用可用的公开检索和文件阅读能力。若无法取得原文，会明确说明资料边界。历史案例用于对照，不代表最新情况。仅作研究，无下单功能。
 
-## 0.2.5 从问题开始研究
+## 0.2.6 从问题开始研究
 
-把[研究技能](.github/skills/alai-financial-analyst/SKILL.md)交给支持技能的助手，或使用 [WorkBuddy 版本](https://github.com/H8AB/alai-financial-analyst/releases/tag/v0.2.5)。不需要先填表。单个问题直接答，完整研究按问题补证和交叉核对。先前给过的判断可以在新披露后重新检验。
+简答时优先给出最关键的验证方法。研究公司时，分清哪些改善已由数据证实，哪些解释仍需验证。对比两期财报会保留现金流入与净额的差异，区分盈利下降与实际亏损。
 
-[离线案例页](https://github.com/H8AB/alai-financial-analyst/releases/download/v0.2.5/Financial-Analyst-0.2.5.html) 可在浏览器搜索历史研究、切换发文时点、核对来源。它不接入联网模型。数字复核放在独立的辅助页签，支持比较两期利润和经营现金流，分开保留各题本次输入。
+把[研究技能](.github/skills/alai-financial-analyst/SKILL.md)交给支持技能的助手，或使用 [WorkBuddy 版本](https://github.com/H8AB/alai-financial-analyst/releases/tag/v0.2.6)。不需要先填表。单个问题直接答，完整研究按问题补证和交叉核对。先前给过的判断可以在新披露后重新检验。
+
+[离线案例页](https://github.com/H8AB/alai-financial-analyst/releases/download/v0.2.6/Financial-Analyst-0.2.6.html) 可在浏览器搜索历史研究、切换发文时点、核对来源。它不接入联网模型。数字复核放在独立的辅助页签，支持比较两期利润和经营现金流，分开保留各题本次输入。
 
 只在存在可打开的对照案例时展示“对照阅读”。马克斯案例的核对材料标明备忘录日期。苏大维格案例区分了正式决定与实际缴款。
 

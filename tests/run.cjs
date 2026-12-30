@@ -12,6 +12,10 @@ const cash={...debt,mode:'cash',start:'2024-01-01',a:12,b:-3};
 const share={...cash,mode:'share',a:30,b:36,priorTotal:100,total:150,comparable:true};
 function run(original,change={}){return analyse({...original,...change},'2026-12-20')}
 const status=(sample,mod,r)=>assert.equal(run(sample,mod).status,r);
+test('简答、证据范围与盈亏术语的指引',()=>{
+ const guide=read(skill+'SKILL.md');
+ for(const item of ['最关键的一条验证办法','触发亏损','经营现金流入','不能确认','终端动销','不索要整套表格'])assert.ok(guide.includes(item),item)
+});
 test('双期现金差额与可比性',()=>{
  const pair={unit:'万元',prevProfit:'10',prevCash:'8',cashComparable:true};
  const r=run(cash,pair);
