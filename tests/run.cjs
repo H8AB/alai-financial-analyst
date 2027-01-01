@@ -20,6 +20,10 @@ test('简答避免重复，判断止于已知期间',()=>{
  const guide=read(skill+'SKILL.md');
  for(const item of ['不逐行复述','续约价未知','不擅自给解释排序','每句只承担一个判断'])assert.ok(guide.includes(item),item)
 });
+test('推演也需要渠道证据，区分现金流入和销售回款',()=>{
+ const guide=read(skill+'SKILL.md');
+ for(const phrase of ['不能据此认定渠道压货','不能直接代替销售回款','主动备货和被动接货','条件推演'])assert.ok(guide.includes(phrase),phrase);
+});
 test('双期现金差额与可比性',()=>{
  const pair={unit:'万元',prevProfit:'10',prevCash:'8',cashComparable:true};
  const r=run(cash,pair);

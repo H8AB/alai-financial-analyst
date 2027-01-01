@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 
 import math
+import re
 
 STYLE = """*{box-sizing:border-box}body{margin:0;padding:3.5vw 14px;background:#edf1f4;color:#16304a;font:16px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 main{max-width:850px;margin:auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px #152d4910}
@@ -89,10 +90,28 @@ def label(value, maximum=96):
     return escape(value.strip())
 
 
+def check_claims(data):
+    """Screen for common unsupported leaps from indirect metrics, not all causal errors."""
+    signals = r"动销|销量|回款|应收|退货|现金流|收入|终端|出货"
+    assertion = (r"(?:属于?|就是|意味着|说明|可见|证实|证明|表明|等于|确定|认定|确认|断定|存在|构成|"
+                 r"导致|源于|来自|因为|系|是|可知|出现|判定为|实为|发生了?)"
+                 r"[^，,。；！？]{0,16}?压货")
+    caveat = r"不能|无法|不足以|难以|尚未|并非|并不|不宜|未能|不代表|不等于|不构成|不是|不可|不得|是否|可能|疑似|待核|风险|迹象|尚不|未必|不一定|不应|并无|不说明|不意味着|不证明|并未|尚无"
+    direct = r"强制进货|强制提货|非自愿|违规认定|监管认定|经销商证实|调查确认|调查证实"
+    for field in ("decision", "reason", "next", "limit", "title"):
+        for sentence in re.split(r"[。！？；\n]", data[field]):
+            if not re.search(signals, sentence) or re.search(direct, sentence):
+                continue
+            for part in re.split(r"[，,]", sentence):
+                if re.search(assertion, part) and not re.search(caveat, part):
+                    raise ValueError(f"{field} 的归因证据不足。请分开写明指标变化和直接证据，或改为核实经销商库存及订单条款。")
+
+
 def render(data):
     title, source, decision, reason, action, limit = (
         label(data[k]) for k in ("title", "source", "decision", "reason", "next", "limit")
     )
+    check_claims(data)
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
