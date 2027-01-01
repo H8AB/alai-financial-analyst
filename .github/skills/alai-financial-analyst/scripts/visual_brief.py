@@ -60,6 +60,9 @@ def chart(data):
         valid = [v for v in values if v is not None]
         if any(type(v) not in (float, int) or not math.isfinite(v) or abs(v) > 1e15 for v in valid):
             raise ValueError("需有限数字或 null")
+        if not valid:
+            out.append(f'<div class="line row"><b>{name}</b><small>两期均未披露，无法比较</small></div>')
+            continue
         left, right = min([0] + valid), max([0] + valid)
         span = right - left or 1
         delta = "缺少可比值"

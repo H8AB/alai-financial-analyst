@@ -16,6 +16,10 @@ test('简答、证据范围与盈亏术语的指引',()=>{
  const guide=read(skill+'SKILL.md');
  for(const item of ['最关键的一条验证办法','触发亏损','经营现金流入','不能确认','终端动销','不索要整套表格'])assert.ok(guide.includes(item),item)
 });
+test('简答避免重复，判断止于已知期间',()=>{
+ const guide=read(skill+'SKILL.md');
+ for(const item of ['不逐行复述','续约价未知','不擅自给解释排序','每句只承担一个判断'])assert.ok(guide.includes(item),item)
+});
 test('双期现金差额与可比性',()=>{
  const pair={unit:'万元',prevProfit:'10',prevCash:'8',cashComparable:true};
  const r=run(cash,pair);
